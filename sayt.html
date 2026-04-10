@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer HesenOcaqov</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="hero-section">
+        
+        <header class="navbar">
+    <div class="navbar-logo">
+        <img src="https://kids.div.edu.az/img/logo1yeni.png" alt="Logo" class="logo-img">
+        <a href="https://kids.div.edu.az" target="_blank" class="div-kids-btn">
+        Div Kids
+    </a>
+</div>
+    </div>
+
+    <div class="nav-links">
+       <div class="nav-links">
+        <a href="javascript:void(0)" class="nav-btn" onclick="showSection('sosial')">Sosial Şəbəkə</a>
+        <a href="javascript:void(0)" class="nav-btn" onclick="showSection('home')">Ana Səhifə</a>
+        <a href="javascript:void(0)" class="nav-btn" onclick="showSection('haqqimda')">Haqqımda</a>
+    </div>
+</header>
+
+<section class="hero-section">
+    
+    <div id="home" class="content-section active">
+        <h1 class="main-title">Developer HesenOcaqov</h1>
+    </div>
+
+    <div id="haqqimda" class="content-section">
+        <div class="about-container">
+             <h1 class="about-container">Adım HəsənOcaqov Div Kids'in Tələbəsiyəm Və Bu Sayt Mənim İlk Təcrübəmdir Müəllimim İsə Elçin Əliyev Dir</h1>
+            </div>
+    </div>
+
+    <div id="sosial" class="content-section">
+        <div class="about-container">
+<a href="https://www.tiktok.com/@ocaqows" target="_blank" class="tiktok-center-link">
+    <img src="tiktok.png" alt="TikTok" class="tiktok-big-icon">
+    TikTok (Ocaqows)
+</a>
+        </div>
+    </div>
+
+</section>
+    </div>
+</header>
+       
+        
+</header>
+        </nav>
+
+
+        </div>
+
+    </section>
+
+    <script>
+        function showSection(sectionId) {
+            // Bütün bölmələri gizlət
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            // Seçilən bölməni göstər
+            document.getElementById(sectionId).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

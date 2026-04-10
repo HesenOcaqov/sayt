@@ -1,0 +1,190 @@
+/* --- Ümumi Tənzimləmələr --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body, html {
+    height: 100%;
+    overflow: hidden;
+}
+
+/* --- Canlı Arxa Plan (Dəyişməz qalır) --- */
+.hero-section {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #ff6a00, #ee0979);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    position: relative;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Menyu --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0; /* Sol küncdən başlasın */
+    width: 100%;
+    padding: 20px 50px; /* Yuxarıdan 20px, yanlardan 50px boşluq */
+    display: flex; /* Bu mütləqdir */
+    
+    /* ƏN VACİB SƏTİR: Birinci elementi sola, sonuncu elementi sağa sıxır */
+    justify-content: space-between; 
+    
+    align-items: center; /* Elementləri yuxarıdan-aşağıya mərkəzləşdirir */
+    z-index: 1000;
+}
+
+/* Loqonun ölçüsünü tənzimləmək üçün */
+.logo-img {
+    height: 70px; /* İstədiyin ölçünü qoy */
+    width: auto;
+}
+    
+
+.nav-btn {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    margin-left: 20px;
+    padding: 10px 25px;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 30px;
+    transition: 0.3s ease-in-out;
+    backdrop-filter: blur(5px);
+    cursor: pointer;
+}
+
+.nav-btn:hover {
+    background-color: #ffffff;
+    color: #1e3c72;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+/* --- Bölmələrin Gizlədilməsi və Göstərilməsi --- */
+.content-section {
+    display: none; /* Başlanğıcda hamısını gizlət */
+    text-align: center;
+    width: 100%;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.content-section.active {
+    display: block; /* Yalnız aktiv olanı göstər */
+}
+
+/* --- Mərkəzdəki Yazı Stili --- */
+.main-title {
+    font-size: 5rem;
+    color: #ffffff;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Haqqımda Bölməsi üçün Boş Qutu (İstəsəniz istifadə edin) --- */
+.about-container {
+    width: 80%;
+    max-width: 800px;
+    margin: 0 auto;
+    color: rgb(255, 255, 255);
+    min-height: 200px; /* Boş olsa belə yer tutsun deyə */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Mobil Uyğunluq --- */
+@media (max-width: 768px) {
+    .main-title { font-size: 3rem; }
+    .navbar { justify-content: center; padding: 20px; }
+}
+.main-title {
+    color: white; /* Qara yerinə ağ olacaq */
+    /* digər kodların... */
+}
+/* --- Mərkəzdəki TikTok Keçidi Üçün Dizayn --- */
+.tiktok-center-link {
+    display: flex; /* Elementləri yan-yana düzür */
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 24px; /* Yazını bir az kiçiltdik ki, qutuya sığsın */
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.15); /* Bir az daha parlaq fon */
+    padding: 15px 30px;
+    border-radius: 50px; /* Kenarları tam yumru etdik, daha müasir görünür */
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(15px); /* Arxa fonu dumanlı edir */
+    transition: 0.4s;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    min-width: 240px; /* Qutunun çox sıxılmasının qarşısını alır */
+}
+
+.tiktok-center-link:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.05); /* Üzərinə gələndə azca böyüyür */
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+.tiktok-big-icon {
+    width: 0px; /* Şəkli bir az kiçiltdik */
+    height: auto;
+    margin-right: 0px;
+}
+/* Mobil telefonlar üçün ölçüləri kiçildiririk */
+@media (max-width: 768px) {
+    .tiktok-center-link {
+        font-size: 2rem;
+        padding: 15px 30px;
+    }
+    .tiktok-big-icon {
+        width: 40px;
+        margin-right: 15px;
+    }
+}
+/* Loqo və düyməni yan-yana gətirmək üçün */
+
+header {
+    display: flex;
+    justify-content: space-between; /* Loqo-nu sola, menyunu sağa itələyir */
+    align-items: center;
+    padding: 15px 50px;
+}
+
+.header-left {
+    display: flex; /* BU KOD LOQO VƏ DÜYMƏNİ YAN-YANA DÜZÜR */
+    align-items: center; /* Onları eyni hizada mərkəzləyir */
+    gap: 5px; /* Aralarında 15px boşluq qoyur */
+}
+
+.div-kids-btn {
+    background: #ff4e50; /* Div Kids rəngi */
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    white-space: nowrap; /* Yazının iki sətirə bölünməsini qadağan edir */
+}
+
+.div-kids-btn:hover {
+    transform: translateY(-3px); /* Üzərinə gələndə azca qalxır */
+    box-shadow: 0 6px 20px rgba(255, 78, 80, 0.5);
+    filter: brightness(1.1);
+}
